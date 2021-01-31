@@ -6,20 +6,34 @@
 ## operations
 * ビューが何かあった時呼び出す。
 * thunkで非同期処理をする。
-* 
+* `actions`から1つ以上呼び出す(呼び出してきて`dispatch`に入れる)。
+* ロジックを書ける。
 ## reducers
 * 最初の`state`を作る。
-* `action`を受け取って実際に`state`を変更する。
-
+* `action`を受け取り`payload`に書かれていることを基に実際に`state`を変更する。
 ## selectors
 * `state`のゲッターを定義する。
 ## types
 * `action`のタイプを定義する。
+# 各ファイル・概念をMVPに例える
+ファイル・概念 | MVPに例えると
+--- | ---
+actions | Modelのメソッド
+operations | Presenterのメソッド
+state | Modelのフィールド
+reducers | Modelの内部実装
+selectors | PresenterによるViewへの情報転送・ビューモデル
+types | Modelのメソッド
 
 # 感想
-* 1つのテキストフィールドを管理するのに必要なのが
-  * a
-* `types`は`actions`に統合してしまって問題ない。
-* `actions`と`reducers`の親密度が高い。
+* 1つのテキストフィールドを管理するのに必要なものが多すぎる
+  * テキストフィールド → `operations` : `onTextFieldValueChanged(value)`
+  * `operations` → `actions` : `changeTextFieldValue(value)`
+  * `types` にて : `CHANGE_TEXT_FIELD_VALUE`の定義
+  * `actions` → (`dispatch`) → `reducer` : `switch`内での条件分岐
+  * `state` : `textFieldValue`というフィールド
+  * `selectors` → テキストフィールド : `getTextFieldValue()`
+* `types`と`actions`と`reducers`を一緒にできないか
   * `actions`にある`action`の数 = `reducers`にある条件分岐の数。
-  * `action`とそれに対応する`reducers`での条件分岐では`payload`の構造を揃える必要がある。
+  * `action`が作る`payload`はそのままの形で`reducer`に行く。
+  * `types`の情報は`actions`と`reducers`だけが知っていればよい。
