@@ -33,7 +33,7 @@ selectors | PresenterによるViewへの情報転送・ビューモデル
 types | Modelのメソッド
 
 # 感想
-* 1つのテキストフィールドを管理するのに必要なものが多すぎる
+* 1つのテキストフィールドを管理するのに必要なものが多すぎる。`useState`の検討も。
   * テキストフィールド → `operations` : `onTextFieldValueChanged(value)`
   * `operations` → `actions` : `changeTextFieldValue(value)`
   * `types` にて : `CHANGE_TEXT_FIELD_VALUE`の定義
