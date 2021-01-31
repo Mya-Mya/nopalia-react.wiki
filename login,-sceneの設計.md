@@ -7,6 +7,7 @@
 * ビューが何かあった時呼び出す。
 * thunkで非同期処理をする。
 * `actions`から1つ以上呼び出す(呼び出してきて`dispatch`に入れる)。
+* 呼び出す`actions`は違うディレクトリにあるものでもいい。エンティティの変更とか。
 * ロジックを書ける。
 ## reducers
 * 最初の`state`を作る。
@@ -33,7 +34,10 @@ types | Modelのメソッド
   * `actions` → (`dispatch`) → `reducer` : `switch`内での条件分岐
   * `state` : `textFieldValue`というフィールド
   * `selectors` → テキストフィールド : `getTextFieldValue()`
-* `types`と`actions`と`reducers`を一緒にできないか
+* `types`と`actions`と`reducers`を一緒にできないか→モデル層
   * `actions`にある`action`の数 = `reducers`にある条件分岐の数。
   * `action`が作る`payload`はそのままの形で`reducer`に行く。
   * `types`の情報は`actions`と`reducers`だけが知っていればよい。
+* `operations`と`selectors`を一緒にできないか→プレゼンター層
+  * どちらも特定のビューの窓口になっている
+  * どちらも別のディレクトリの`types`、`actions`、`state`を呼んでもあまり問題ない。
