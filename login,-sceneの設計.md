@@ -1,5 +1,8 @@
 # 参考
-* re-ducksパターンに則っている
+* re-ducksパターンに則っている。
+* https://noah.plus/blog/021/
+* https://speakerdeck.com/naoishii/reduxde-zhi-xu-arukodowoshu-ku
+
 # 各ファイルの働き
 ## actions
 * `dispatch`に渡すオブジェクトを生成する。
